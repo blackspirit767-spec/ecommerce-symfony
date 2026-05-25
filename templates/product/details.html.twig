@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - E-Shop{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_category_products', {id: product.category.id}) }}">
+                {{ product.category.name }}
+            </a>
+        </li>
+        <li class="breadcrumb-item active">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 350px;">
+            <i class="fas fa-image fa-5x text-secondary"></i>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="text-muted">Catégorie : <a href="{{ path('app_category_products', {id: product.category.id}) }}">{{ product.category.name }}</a></p>
+        <h2 class="text-success">{{ product.price }} €</h2>
+        <p>{{ product.description }}</p>
+
+        <span class="badge bg-{{ product.stock > 0 ? 'success' : 'danger' }} mb-3 fs-6">
+            {{ product.stock > 0 ? 'En stock (' ~ product.stock ~ ')' : 'Rupture de stock' }}
+        </span>
+
+        {% if product.stock > 0 %}
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.quantity) }}
+                    {{ form_widget(form.quantity, {'attr': {'class': 'form-control', 'style': 'width: 100px'}}) }}
+                    {{ form_errors(form.quantity) }}
+                </div>
+                {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary btn-lg'}}) }}
+            {{ form_end(form) }}
+        {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Indisponible</button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

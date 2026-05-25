@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier - E-Shop{% endblock %}
+
+{% block body %}
+<h1 class="mb-4"><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+
+{% if items is empty %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Votre panier est vide.
+        <a href="{{ path('app_home') }}" class="alert-link">Continuer vos achats</a>
+    </div>
+{% else %}
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Produit</th>
+                <th>Prix unitaire</th>
+                <th>Quantité</th>
+                <th>Sous-total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.price }} €</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ (item.price * item.quantity)|number_format(2) }} €</td>
+                    <td>
+                        <a href="{{ path('app_cart_remove', {productId: item.productId}) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Retirer ce produit ?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="table-success">
+                <td colspan="3"><strong>Total</strong></td>
+                <td colspan="2"><strong>{{ total|number_format(2) }} €</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between mt-3">
+        <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Continuer les achats
+        </a>
+        <a href="{{ path('app_cart_clear') }}" class="btn btn-danger"
+           onclick="return confirm('Vider le panier ?')">
+            <i class="fas fa-trash"></i> Vider le panier
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
